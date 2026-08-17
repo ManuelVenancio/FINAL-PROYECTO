@@ -1,0 +1,76 @@
+
+        {% extends "base.html" %}
+        {% block titulo %}Gestión de Inventario{% endblock %}
+        {% block content %}
+        <div class="table-wrapper">
+            <table class="table table-hover text-center align-middle">
+                <thead><tr><th>ID</th><th>Categoría</th><th>Producto</th><th>Stock Actual</th><th>Precio Unit.</th><th>Costo Total</th><th>Acción</th></tr></thead>
+                <tbody>
+                    {% for p in productos %}
+                    <tr>
+                        <td>{{ p[0] }}</td><td>{{ p[1] }}</td><td class="fw-bold">{{ p[2] }}</td><td>{{ p[3] }}</td>
+                        <td>S/ {{ "%.2f"|format(p[4]) }}</td><td class="text-success fw-bold">S/ {{ "%.2f"|format(p[3]*p[4]) }}</td>
+                        <td><button class="btn btn-danger btn-sm" onclick="abrirModal({{ p[0] }}, '{{ p[2] }}', {{ p[3] }}, {{ p[4] }})"><i class="fas fa-minus"></i> Sacar</button></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="modal fade" id="modalSacar" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content p-3">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold fs-4" id="modal_nombre">Producto</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <form action="/sacar_mercaderia" method="POST">
+                        <div class="modal-body text-center">
+                            <p class="text-muted mb-4" id="modal_info"></p>
+                            <input type="hidden" name="id_prod" id="modal_prod_id">
+                            <label class="fw-bold mb-2">¿Cuántos Kilos/Unidades retirará?</label>
+                            <input type="number" name="cantidad" id="modal_input_retirar" class="form-control form-control-lg text-center mx-auto mb-4" style="width: 200px;" required>
+                            <div class="p-3 bg-light rounded text-start">
+                                <div class="fs-5 mb-2 val-danger" id="lbl_val_ret">Valor a retirar: S/ 0.00</div>
+                                <div class="fs-5 mb-2 val-primary" id="lbl_stk_res">Stock restante: --</div>
+                                <div class="fs-5 val-success" id="lbl_val_res">Valor restante: S/ 0.00</div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-danger w-100 py-2 fs-5">Confirmar Retiro</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endblock %}
+        
+        {% block scripts %}
+        <script>
+            let currentStock = 0; let currentPrecio = 0;
+            function abrirModal(id, nombre, stock, precio) {
+                document.getElementById('modal_prod_id').value = id;
+                document.getElementById('modal_nombre').innerText = `Sacar: ${nombre}`;
+                document.getElementById('modal_info').innerText = `Stock Actual: ${stock} | Precio: S/ ${precio.toFixed(2)}`;
+                document.getElementById('modal_input_retirar').value = '';
+                currentStock = stock; currentPrecio = precio;
+                calcularValores();
+                new bootstrap.Modal(document.getElementById('modalSacar')).show();
+            }
+            document.getElementById('modal_input_retirar').addEventListener('input', calcularValores);
+            function calcularValores() {
+                let ret = parseInt(document.getElementById('modal_input_retirar').value) || 0;
+                if(ret > currentStock) {
+                    document.getElementById('lbl_val_ret').innerText = "¡Error: Supera el stock actual!";
+                    return;
+                }
+                let valRetirar = ret * currentPrecio;
+                let stockRes = currentStock - ret;
+                let valRes = stockRes * currentPrecio;
+                document.getElementById('lbl_val_ret').innerText = `Valor a retirar: S/ ${valRetirar.toFixed(2)}`;
+                document.getElementById('lbl_stk_res').innerText = `Stock restante: ${stockRes}`;
+                document.getElementById('lbl_val_res').innerText = `Valor restante: S/ ${valRes.toFixed(2)}`;
+            }
+        </script>
+        {% endblock %}
+        

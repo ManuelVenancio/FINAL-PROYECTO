@@ -1,0 +1,39 @@
+
+        <!DOCTYPE html>
+        <html lang="es">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Carbon Selva J&B</title>
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+            <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+        </head>
+        <body>
+            <div class="d-flex">
+                <div class="sidebar" style="width: 280px;">
+                    <div class="sidebar-brand">CARBON SELVA</div>
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a class="nav-link {% if request.path == '/index' %}active{% endif %}" href="/index"><i class="fas fa-chart-pie"></i> Resumen</a></li>
+                        <li class="nav-item"><a class="nav-link {% if request.path == '/nuevo' %}active{% endif %}" href="/nuevo"><i class="fas fa-plus-circle"></i> Nuevo Registro</a></li>
+                        <li class="nav-item"><a class="nav-link {% if request.path == '/inventario' %}active{% endif %}" href="/inventario"><i class="fas fa-box-open"></i> Inventario</a></li>
+                        <li class="nav-item"><a class="nav-link {% if request.path == '/historial' %}active{% endif %}" href="/historial"><i class="fas fa-history"></i> Historial</a></li>
+                        <li class="nav-item"><a class="nav-link {% if request.path == '/clientes' %}active{% endif %}" href="/clientes"><i class="fas fa-users"></i> Clientes</a></li>
+                        <li class="nav-item"><a class="nav-link {% if request.path == '/flota' %}active{% endif %}" href="/flota"><i class="fas fa-truck"></i> Flota</a></li>
+                        <li class="nav-item"><a class="nav-link {% if request.path == '/trabajadores' %}active{% endif %}" href="/trabajadores"><i class="fas fa-hard-hat"></i> Trabajadores</a></li>
+                        <li class="nav-item mt-5"><a class="nav-link text-danger" href="/logout"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                    </ul>
+                </div>
+                <div class="flex-grow-1 p-5">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fw-bold">{% block titulo %}{% endblock %}</h2>
+                        <div class="text-muted"><i class="fas fa-user-circle"></i> Hola, <strong>{{ session.username }}</strong></div>
+                    </div>
+                    {% block content %}{% endblock %}
+                </div>
+            </div>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+            {% block scripts %}{% endblock %}
+        </body>
+        </html>
+        

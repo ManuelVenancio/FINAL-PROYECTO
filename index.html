@@ -1,0 +1,12 @@
+
+        {% extends "base.html" %}
+        {% block titulo %}Resumen General{% endblock %}
+        {% block content %}
+        <div class="row g-4">
+            <div class="col-md-6"><div class="card p-4"><div class="card-title">Capital en Inventario</div><div class="card-value text-success">S/ {{ val_inv }}</div></div></div>
+            <div class="col-md-6"><div class="card p-4"><div class="card-title">Mercadería Total (Kg/Und)</div><div class="card-value text-primary">{{ cant_items }}</div></div></div>
+            <div class="col-md-6"><div class="card p-4"><div class="card-title">Cuentas por Cobrar</div><div class="card-value text-danger">S/ {{ deuda }}</div></div></div>
+            <div class="col-md-6"><div class="card p-4"><div class="card-title">Clientes Registrados</div><div class="card-value text-dark">{{ clientes }}</div></div></div>
+        </div>
+        {% endblock %}
+        
